@@ -1,0 +1,174 @@
+# Game Jam 2 – example solution: "Bot Hop" (3D platformer)
+
+A small 3D platformer: run and jump across stone platforms, ride the orange moving platform, climb the stairs and touch the golden gem.
+It is deliberately small. The goal is to show **every rubric item once, clearly**, using only what we've covered so far, not to build a big game.
+There is **no on-screen text** (menus and HUDs are Jam 4). Feedback you need while developing goes to the Console with `Debug.Log`, so keep the Console open next to the Game view.
+
+Unity 6.3 LTS · URP · New Input System · Cinemachine 3 · Mixamo X Bot (Humanoid)
+
+| Control | Keyboard & Mouse | Gamepad |
+|---|---|---|
+| Move | WASD | Left stick |
+| Run | Shift | Left stick press |
+| Jump | Space | A / South |
+| Pause / resume | Esc | Start |
+| Restart (while paused) | Space | A / South |
+| Toggle head IK | I | Y / North |
+
+---
+
+## Project layout
+
+```
+Assets/
+  Characters/   Mixamo FBX: X Bot@Idle (model + avatar), Standard Walk, Running, Jumping
+  Input/        PlayerControls.inputactions  (+ generated PlayerControls.cs)
+  Animations/   Player.controller
+  Scripts/
+    Player/     PlayerController.cs, HeadLookIK.cs
+    Level/      MovingPlatform.cs, CameraZone.cs, Goal.cs
+    Editor/     PlatformerBuilder.cs   (one-click setup, not part of the game)
+  Scenes/       Platformer.unity   <- open this one
+  Textures/ Materials/
+```
+
+As in Jam 1, the **teachable parts are done by hand** (input asset, inspecting the Animator, Cinemachine settings), and the **boring parts are scripted** (placing 10 cubes, setting import flags on 4 FBX files).
+Every click the builder makes can also be done in the UI. The screenshots show where.
+
+---
+
+## M1 – New Input System through the generated class (5 pts)
+
+1. *Project Settings → Player → Active Input Handling* = **Input System Package (New)**.
+2. *Create → Input Actions* → `PlayerControls`. Add the action map **Gameplay** with *Move* (Value / Vector2), *Jump*, *Sprint*, *Pause* and *ToggleIK* (Buttons).
+3. Select the asset, tick **Generate C# Class**, then press **Apply**. Unity writes `PlayerControls.cs` next to it.
+
+![Generate C# class](screenshots/01_generate_csharp_class.jpg)
+![Action maps and bindings](screenshots/02_action_maps_and_bindings.jpg)
+
+In `PlayerController.cs` the generated class is used like a normal C# object:
+
+```csharp
+controls = new PlayerControls();
+controls.Gameplay.Jump.performed += _ => jumpQueued = true;   // buttons: events
+...
+moveInput = controls.Gameplay.Move.ReadValue<Vector2>();      // sticks/WASD: read every frame
+```
+
+Don't forget `OnEnable` / `OnDisable`: actions do nothing until you `Enable()` them.
+
+## M2 – Cinemachine follow camera (4 pts)
+
+* **Main Camera** gets a `CinemachineBrain`. It has no script of ours.
+* **CM Follow Camera** is a `CinemachineCamera` with:
+  * Tracking Target = `Player/CameraTarget`, an empty object at head height;
+  * Position Control = **Follow**, Binding Mode *World Space*, offset (0, 3.5, -7);
+  * Rotation Control = **Rotation Composer**.
+* **Damping is tuned, not left at the default:**
+  * position damping is (0.8, 0.5, 0.8). Y is a bit tighter, so jumps don't make the camera bob up and down too much;
+  * the composer damping is 0.4.
+
+![Cinemachine follow camera](screenshots/09_cinemachine_follow_camera.jpg)
+
+## M3 – Idle / Walk / Run blend tree (6 pts)
+
+* **Import (Mixamo tip).**
+  * `X Bot@Idle` → Rig: **Humanoid, Create From This Model**.
+  * Every other FBX → **Humanoid, Copy From Other Avatar** → X Bot's avatar.
+  * Clips: **Loop Time** on, and Root Transform rotation and position **Bake Into Pose**. The script moves the character, not the animation.
+* **Blend tree.** *Locomotion* is a 1D blend tree on **Speed** with thresholds **Idle 0, Walk 2, Run 6**. These are the same numbers as `walkSpeed` and `runSpeed` in the script, so the feet match the ground speed.
+* **Feeding it.** The script does `animator.SetFloat("Speed", speed, 0.1f, Time.deltaTime)`. The last two arguments damp the value, so the blend slides smoothly.
+
+![Copy avatar](screenshots/04_mixamo_rig_copy_avatar.jpg)
+![Loop and bake](screenshots/05_clip_loop_and_bake_into_pose.jpg)
+![Blend tree](screenshots/08_blend_tree_thresholds.jpg)
+![Running](screenshots/10_run.jpg)
+
+> **Bug we hit while testing.** We first fed Speed from `cc.velocity`. On the moving platform the bot was "walking" while standing still, because the platform's motion is part of that velocity.
+> We now feed it the speed *we* asked for. A good thing to check in your own project.
+
+## S1 – Two control schemes (2 pts)
+
+In the actions asset there are two control schemes, **Keyboard&Mouse** and **Gamepad**, and every action has a binding in each. Whenever you switch device, the Console logs "Control scheme in use: ...". The Move callback checks `ctx.control.device is Gamepad`.
+
+![Control schemes](screenshots/03_control_schemes.jpg)
+
+## S2 – A second action map, switched at runtime (2 pts)
+
+The **Pause** map has *Resume* (Esc / Start) and *Restart* (Space / South).
+
+```csharp
+controls.Gameplay.Disable();  controls.Pause.Enable();   Time.timeScale = 0f;   // pause
+controls.Pause.Disable();     controls.Gameplay.Enable(); Time.timeScale = 1f;  // resume
+```
+
+Same key, different meaning: **Space jumps** in Gameplay, but **restarts the level** in Pause. While paused, WASD does nothing, because the Gameplay map is off.
+There is no pause menu yet (Jam 4). The frozen game is the feedback, and the Console logs which map is active.
+
+![Paused: the game is frozen, the status bar shows the Console message](screenshots/14_paused.jpg)
+![Console: scheme, IK toggle, pause, resume](screenshots/19_console_scheme_ik_pause.jpg)
+
+## S3 – Jump and Land states (2 pts)
+
+The Jumping FBX is cut into three clips: **JumpUp**, **InAir** (loops) and **Land**.
+
+| From → To | Condition | Exit time |
+|---|---|---|
+| Locomotion → Jump | `Jump` trigger | off |
+| Jump → Fall | `VerticalSpeed < 0` | off |
+| Locomotion → Fall | `Grounded == false` (walked off a ledge) | off |
+| Fall → Land | `Grounded == true` | off |
+| Land → Locomotion | after 70 % of the clip, or at once if `Speed > 1` | on / off |
+
+`Grounded` uses a little **coyote time** (0.15 s). Without it the Animator flickers into *Fall* on every small step.
+
+![Animator states](screenshots/07_animator_states.jpg)
+![Jump](screenshots/11_jump.jpg)
+
+## S4 – PBR material and lighting (1 pt)
+
+* **Material.** `Stone_PBR` is URP Lit with an albedo map and a **normal map**. Its texture import type is set to *Normal map*, which is the step everyone forgets.
+* **Lighting.** A warm directional light at a low angle gives long shadows. There's also trilight ambient (sky, equator, ground), light exponential fog for depth, and a Global Volume with bloom, which makes the gem and the orb glow.
+
+## B1 – Head look-at IK (2 pts)
+
+`HeadLookIK.cs` sits **on the same object as the Animator**, and the layer has **IK Pass** ticked. Within 7 m of the glowing orb, the head and upper body turn towards it; the weight fades in and out. Press **I** to compare.
+
+| IK on | IK off |
+|---|---|
+| ![on](screenshots/12_head_ik_on.jpg) | ![off](screenshots/13_head_ik_off.jpg) |
+
+## B2 – Second Cinemachine camera with a blend (1 pt)
+
+`CM Vista Camera` has priority 0. A trigger box around the moving-platform section (`CameraZone.cs`) raises it to 20 while the player is inside. The Brain then **blends** to it (Default Blend: Ease In Out, 1.5 s), and blends back when the player leaves.
+There is no camera math in our code, just priorities.
+
+| Follow camera | Vista camera (after the blend) |
+|---|---|
+| ![before](screenshots/15_follow_cam_before_zone.jpg) | ![vista](screenshots/16_vista_camera_blend.jpg) |
+
+![Riding the platform](screenshots/17_riding_moving_platform.jpg)
+
+Touching the gem finishes the level: the gem disappears and the Console says "LEVEL COMPLETE!". A real results screen comes in Jam 4.
+
+![Level complete: the gem is gone](screenshots/18_level_complete.jpg)
+![Console: level complete](screenshots/20_console_level_complete.jpg)
+
+---
+
+## Rebuilding from scratch
+
+Menu **GameJam2 → 1. Setup Character Imports → 2. Build Animator Controller → 3. Build Level**. Steps 1 and 2 overwrite the import settings and `Player.controller`, and step 3 makes a fresh `Platformer.unity`.
+
+## Demo order (rubric order)
+
+1. Start with a jump across the first gap: it reads as a platformer.
+2. **M1** – move and jump, then open `PlayerControls`.
+3. **M2** – jump around and watch the camera.
+4. **M3** – idle → walk → Shift run, with the Animator window open.
+5. **S1** – keyboard, then gamepad (watch the Console).
+6. **S2** – Esc (the game freezes, WASD does nothing), then Space restarts.
+7. **S3** – jump with the Animator visible.
+8. **S4** – stone material and lighting.
+9. **B1** – the orb, pressing I.
+10. **B2** – the moving platform section.
