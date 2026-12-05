@@ -15,6 +15,17 @@ Unity 6.3 LTS · URP · New Input System · Cinemachine 3 · Mixamo X Bot (Human
 | Restart (while paused) | Space | A / South |
 | Toggle head IK | I | Y / North |
 
+
+## Demo video
+
+[▶ demo_video.mp4](demo_video.mp4) - 80 seconds of play: head IK on and off, pause, walk / run / idle in the blend tree, the jumps, riding the moving platform (vista camera), the stairs and the gem, falling off the edge (Fall state and respawn), and pause → restart.
+
+**How it was made.** `Assets/Demo/` is a small recording tool, **not part of the jam solution**: you don't need anything like it for your own jam.
+In the editor, **Demo → Record 80 s gameplay video** opens the scene, presses Play and lets an *autopilot* play the game while `DemoRecorder` writes the Game view to `Tutorial/demo_video.mp4` (Unity's built-in `MediaEncoder`, editor-only).
+**Demo → Play the autopilot (no recording)** runs the same thing without saving a video.
+`Time.captureFramerate = 30` makes every frame exactly 1/30 s long, so the run is the same every time and the video never stutters.
+The autopilot (`PlatformerAutopilot.cs`) adds a **virtual gamepad** to the Input System and moves its stick and buttons. The player script can't tell it from a real pad: it still reads everything through `PlayerControls`.
+
 ---
 
 ## Project layout

@@ -20,6 +20,17 @@ There is **no on-screen text**. UI (Canvas, TextMeshPro) comes later in the cour
 | Tab | switch Rigidbody ⇄ CharacterController player |
 | R | destroy + re-spawn the light block |
 
+
+## Demo video
+
+[▶ demo_video.mp4](demo_video.mp4) - 80 seconds of the puzzle being solved: switching players, respawning the block, the bush and the spring platform, pushing the light block onto plate A, the Rigidbody player smashing the plank, the CharacterController player pushing the heavy crate onto plate B, the gate opening and the orb.
+
+**How it was made.** `Assets/Demo/` is a small recording tool, **not part of the jam solution**: you don't need anything like it for your own jam.
+In the editor, **Demo → Record 80 s gameplay video** opens the scene, presses Play and lets an *autopilot* play the game while `DemoRecorder` writes the Game view to `Tutorial/demo_video.mp4` (Unity's built-in `MediaEncoder`, editor-only).
+**Demo → Play the autopilot (no recording)** runs the same thing without saving a video.
+`Time.captureFramerate = 30` makes every frame exactly 1/30 s long, so the run is the same every time and the video never stutters.
+The autopilot (`PuzzleAutopilot.cs`) can't press real keys, and this project uses the legacy `Input` class, so it writes the players' input fields directly (through reflection) every frame - the same values `Input.GetAxis` would have put there.
+
 ---
 
 ## Step 1 – Fix *Active Input Handling* first (M2)

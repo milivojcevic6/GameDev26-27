@@ -15,6 +15,17 @@ Unity 6.3 LTS · URP · AI Navigation 2.0 · player reused from Jam 2 (X Bot, In
 | Open / close the side door | E (when close to it) | X / West |
 | Pause / back to checkpoint while paused | Esc / Space | Start / A |
 
+
+## Demo video
+
+[▶ demo_video.mp4](demo_video.mp4) - 80 seconds of play: the flashlight, checkpoint A and a battery, the Stalker spotting us (red eyes) and catching us (back to checkpoint A), sneaking to checkpoint B once it walks away, pause, closing the side door, the Runner catching us (back to B), the key with the alarm, and the escape.
+
+**How it was made.** `Assets/Demo/` is a small recording tool, **not part of the jam solution**: you don't need anything like it for your own jam.
+In the editor, **Demo → Record 80 s gameplay video** opens the scene, presses Play and lets an *autopilot* play the game while `DemoRecorder` writes the Game view to `Tutorial/demo_video.mp4` (Unity's built-in `MediaEncoder`, editor-only).
+**Demo → Play the autopilot (no recording)** runs the same thing without saving a video.
+`Time.captureFramerate = 30` makes every frame exactly 1/30 s long, so the run is the same every time and the video never stutters.
+The autopilot (`WardAutopilot.cs`) adds a **virtual gamepad** to the Input System, like in Jam 2, and finds its way between rooms with `NavMesh.CalculatePath` on the same NavMesh the enemies use.
+
 ---
 
 ## Project layout
