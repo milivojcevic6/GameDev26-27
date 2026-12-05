@@ -27,13 +27,13 @@ Assets/
   Scripts/
     Player/     PlayerController.cs, HeadLookIK.cs
     Level/      MovingPlatform.cs, CameraZone.cs, Goal.cs
-    Editor/     PlatformerBuilder.cs   (one-click setup, not part of the game)
   Scenes/       Platformer.unity   <- open this one
   Textures/ Materials/
 ```
 
-As in Jam 1, the **teachable parts are done by hand** (input asset, inspecting the Animator, Cinemachine settings), and the **boring parts are scripted** (placing 10 cubes, setting import flags on 4 FBX files).
-Every click the builder makes can also be done in the UI. The screenshots show where.
+Everything is set up by hand in the editor. Each rubric section below shows the Inspector of the objects it uses, and **"Building the level"** at the end covers the platforms.
+
+![Hierarchy](screenshots/26_player_hierarchy.jpg)
 
 ---
 
@@ -70,6 +70,13 @@ Don't forget `OnEnable` / `OnDisable`: actions do nothing until you `Enable()` t
 
 ![Cinemachine follow camera](screenshots/09_cinemachine_follow_camera.jpg)
 
+`CameraTarget` is just an empty child of the Player at (0, 1.4, 0). Aiming at the feet looks wrong.
+The **Default Blend** on the Brain (Ease In Out, 1.5 s) is what B2 uses later.
+
+| CameraTarget | Main Camera → Cinemachine Brain |
+|---|---|
+| ![camera target](screenshots/29_camera_target.jpg) | ![brain](screenshots/30_cinemachine_brain.jpg) |
+
 ## M3 – Idle / Walk / Run blend tree (6 pts)
 
 * **Import (Mixamo tip).**
@@ -78,6 +85,16 @@ Don't forget `OnEnable` / `OnDisable`: actions do nothing until you `Enable()` t
   * Clips: **Loop Time** on, and Root Transform rotation and position **Bake Into Pose**. The script moves the character, not the animation.
 * **Blend tree.** *Locomotion* is a 1D blend tree on **Speed** with thresholds **Idle 0, Walk 2, Run 6**. These are the same numbers as `walkSpeed` and `runSpeed` in the script, so the feet match the ground speed.
 * **Feeding it.** The script does `animator.SetFloat("Speed", speed, 0.1f, Time.deltaTime)`. The last two arguments damp the value, so the blend slides smoothly.
+
+* **The player object.** Two levels, so the collider and the animated model are separate:
+  * `Player` (tag *Player*, at (0, 0.05, -2)) has the **CharacterController** (center Y 0.9, height 1.8, radius 0.3) and `PlayerController`.
+  * Its child `XBot (model + Animator)` is the `X Bot@Idle` FBX dragged in from the Project window. Its **Animator** uses `Player.controller` and the X Bot avatar, with **Apply Root Motion off**. `HeadLookIK` (B1) is also here.
+  * Drag the child into `PlayerController`'s *Animator* and *Head Look* slots.
+  * Give the body a material: the Mixamo FBX comes in untextured.
+
+| Player (root) | XBot child |
+|---|---|
+| ![player root](screenshots/27_player_root.jpg) | ![xbot](screenshots/28_xbot_animator_ik.jpg) |
 
 ![Copy avatar](screenshots/04_mixamo_rig_copy_avatar.jpg)
 ![Loop and bake](screenshots/05_clip_loop_and_bake_into_pose.jpg)
@@ -128,11 +145,26 @@ The Jumping FBX is cut into three clips: **JumpUp**, **InAir** (loops) and **Lan
 ## S4 – PBR material and lighting (1 pt)
 
 * **Material.** `Stone_PBR` is URP Lit with an albedo map and a **normal map**. Its texture import type is set to *Normal map*, which is the step everyone forgets.
-* **Lighting.** A warm directional light at a low angle gives long shadows. There's also trilight ambient (sky, equator, ground), light exponential fog for depth, and a Global Volume with bloom, which makes the gem and the orb glow.
+* **Lighting.** A warm directional light at a low angle gives long shadows: rotation (40, -35, 0), intensity 1.4, a light cream colour.
+  In *Window → Rendering → Lighting → Environment*, Environment Lighting Source is **Gradient** (sky, equator, ground colours) and **Fog** is on (Exponential, 0.012).
+  A **Global Volume** (*GameObject → Volume → Global Volume*) uses the template's `SampleSceneProfile`, which has **Bloom**. The gem and orb materials have **Emission** ticked, so they glow.
+
+| Directional Light | Lighting → Environment |
+|---|---|
+| ![sun](screenshots/33_sun_light.jpg) | ![environment](screenshots/34_lighting_environment.jpg) |
+
+![Global volume](screenshots/35_global_volume.jpg)
 
 ## B1 – Head look-at IK (2 pts)
 
-`HeadLookIK.cs` sits **on the same object as the Animator**, and the layer has **IK Pass** ticked. Within 7 m of the glowing orb, the head and upper body turn towards it; the weight fades in and out. Press **I** to compare.
+`HeadLookIK.cs` sits **on the same object as the Animator**, and the layer has **IK Pass** ticked (Animator window → Layers → the gear icon).
+The thing it looks at, `LookTarget (glowing orb)`, is a plain Sphere at (-3.2, 2.2, 2.5) with its collider removed; drag it into *Look Target*.
+
+| Layer settings | LookTarget |
+|---|---|
+| ![ik pass](screenshots/36_layer_ik_pass.jpg) | ![look target](screenshots/25_look_target.jpg) |
+
+ Within 7 m of the glowing orb, the head and upper body turn towards it; the weight fades in and out. Press **I** to compare.
 
 | IK on | IK off |
 |---|---|
@@ -142,6 +174,13 @@ The Jumping FBX is cut into three clips: **JumpUp**, **InAir** (loops) and **Lan
 
 `CM Vista Camera` has priority 0. A trigger box around the moving-platform section (`CameraZone.cs`) raises it to 20 while the player is inside. The Brain then **blends** to it (Default Blend: Ease In Out, 1.5 s), and blends back when the player leaves.
 There is no camera math in our code, just priorities.
+
+* `CM Vista Camera` at (13, 9, 27): a CinemachineCamera with only *Look At Target* = CameraTarget and a Rotation Composer, so it stays put and turns to watch you. Priority 0.
+* `CameraZone` at (0, 4, 27.5): an empty object with a **Box Collider, Is Trigger**, size (8, 8, 14), and `CameraZone` with the vista camera in its slot.
+
+| Vista camera | Trigger zone |
+|---|---|
+| ![vista inspector](screenshots/31_vista_camera.jpg) | ![zone](screenshots/32_camera_zone.jpg) |
 
 | Follow camera | Vista camera (after the blend) |
 |---|---|
@@ -156,9 +195,28 @@ Touching the gem finishes the level: the gem disappears and the Console says "LE
 
 ---
 
-## Rebuilding from scratch
+## Building the level
 
-Menu **GameJam2 → 1. Setup Character Imports → 2. Build Animator Controller → 3. Build Level**. Steps 1 and 2 overwrite the import settings and `Player.controller`, and step 3 makes a fresh `Platformer.unity`.
+The level is just scaled cubes (*GameObject → 3D Object → Cube*) under an empty `Level` object. The default Box Collider already fits each one.
+
+![Level layout](screenshots/21_level_layout.jpg)
+
+| Platform | Position (centre) | Scale | Material |
+|---|---|---|---|
+| Start | (0, -0.5, 0) | (8, 1, 8) | Grass |
+| P1 | (0, -0.5, 9) | (4, 1, 4) | Stone_PBR (3 m gap: run and jump) |
+| P2_Up / P3_Up | (4, 0.5, 14) / (0, 1.5, 19) | (3, 1, 3) | Stone_PBR, each one step higher |
+| MovingPlatform | (0, 1.75, 24) | (3, 0.5, 3) | orange; `MovingPlatform` script, Travel (0, 0, 7), Cycle 4 s |
+| P4 | (0, 1.5, 37) | (5, 1, 5) | Stone_PBR |
+| Stair1 / Stair2 | (3, 2.5, 41.5) / (6, 3.5, 43.5) | (2.5, 1, 2.5) | Stone_PBR |
+| GoalPlatform | (6, 4.5, 48) | (6, 1, 6) | Grass |
+
+The moving platform is **not** under `Level`, because it is the one thing that moves. A CharacterController isn't carried along automatically, so `MovingPlatform` remembers how far it moved this frame (`Delta`), and `PlayerController` adds that to its own motion while standing on it.
+The **GoalGem** is a Cube at (6, 6.2, 48), rotated (45, 0, 45), scale 0.7, with **Is Trigger** ticked and the `Goal` script.
+
+| A platform | Moving platform | Goal gem |
+|---|---|---|
+| ![platform](screenshots/22_platform_inspector.jpg) | ![moving](screenshots/23_moving_platform.jpg) | ![gem](screenshots/24_goal_gem.jpg) |
 
 ## Demo order (rubric order)
 

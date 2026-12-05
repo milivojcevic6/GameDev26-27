@@ -30,12 +30,15 @@ Assets/
     Player/     PlayerController.cs (Jam 2 + checkpoint respawn), Flashlight.cs
     Enemy/      EnemyData.cs, EnemyAI.cs
     Level/      KeyPickup.cs, SlidingDoor.cs, Checkpoint.cs, BatteryPickup.cs, AlarmLight.cs, ExitZone.cs
-    Editor/     HorrorBuilder.cs   (one-click setup for us; you would place these objects by hand)
   Scenes/       Ward.unity   <- open this one
 ```
 
 The brief says "reuse your Jam 2 player", so the player is a copy of Jam 2. The only additions are a `Respawn()` for S2 and a flashlight.
 All the new work is the enemy and the game state.
+
+Everything is placed by hand in the editor. The rubric sections show the objects they use, and **"Building the ward"** at the end covers the rest (rooms, player, lights).
+
+![Hierarchy](screenshots/20_hierarchy.jpg)
 
 ---
 
@@ -46,6 +49,8 @@ All the new work is the enemy and the game state.
 3. The enemy has a **NavMesh Agent** (radius 0.35, stopping distance 0.2), and `EnemyAI.cs` walks between its patrol points.
 
 ![NavMesh bake](screenshots/05_navmesh_bake.jpg)
+
+![The baked NavMesh (blue) over the whole ward. The pink patch is the mud.](screenshots/19_level_overview.jpg)
 
 The enemy "notices" you in `CanSeePlayer()`, which goes beyond a plain distance check:
 
@@ -88,9 +93,23 @@ animator.SetFloat("Speed", agent.velocity.magnitude, 0.1f, Time.deltaTime);
 |---|---|
 | ![stalker](screenshots/01_enemydata_stalker.jpg) | ![runner](screenshots/02_enemydata_runner.jpg) |
 
-Both enemies in the scene are instances of the **same `Enemy.prefab`**. The only real difference is which asset is in the *Data* slot:
+**Making the prefab.** Create an empty object `Enemy` and add a **NavMesh Agent** (radius 0.35, height 1.8, angular speed 360, acceleration 12, stopping distance 0.2) and `EnemyAI`.
+Drag the `X Bot@Idle` FBX in as a child called `Model`: its Animator gets `Enemy.controller`, with **Apply Root Motion off**. Drag `Model` into EnemyAI's *Animator* slot.
+Add a child **Point Light** `Eye Glow` at (0, 1.7, 0.3), range 3, intensity 1.5. EnemyAI finds it and recolours it per state.
+Drag `Enemy` into `Prefabs/`. *Data*, *Player* and *Patrol Points* stay empty in the prefab, because they are different for every enemy in the scene.
 
-![Enemy prefab inspector](screenshots/03_enemy_prefab_inspector.jpg)
+![Enemy prefab in prefab mode](screenshots/24_enemy_prefab_mode.jpg)
+
+| Model (Animator) | Eye Glow |
+|---|---|
+| ![model](screenshots/25_enemy_model_animator.jpg) | ![eyes](screenshots/26_enemy_eye_glow.jpg) |
+
+**Placing the enemies.** Drag the prefab into the scene twice. For each one, fill in *Data* (Stalker or Runner), *Player* and *Patrol Points*. The patrol points are empty objects, kept together under `Enemy - Stalker patrol route` and `Enemy - Runner patrol route`.
+The Stalker's two points are at (-11, 0, 0) and (11, 0, 0), straight across the mud (B2). The Runner walks a loop in the key room.
+
+Both enemies in the scene are instances of the **same `Enemy.prefab`**. The bold fields are per-instance overrides, and the only real difference is which asset is in the *Data* slot:
+
+![Enemy instance inspector](screenshots/03_enemy_prefab_inspector.jpg)
 
 The Stalker is slow, but it spots you from across the hall and keeps searching for a long time. The Runner is half blind, but if it sees you, it is faster than you.
 
@@ -102,6 +121,12 @@ The Stalker is slow, but it spots you from across the hall and keeps searching f
 2. `Alarm Light → AlarmLight.TurnOn()`: the hall starts pulsing red.
 3. `Enemy - Stalker → EnemyAI.HearAlarm()`: the Stalker heard it and comes to look. It switches to *Search* at your position.
 
+The key is a small Cube at (-12.5, 1, 12.5) with **Is Trigger** ticked (collider size (3, 6, 6), so it's easy to grab) and `KeyPickup`. In the *On Picked Up* list, click **+** three times and drag in each object, then pick its function.
+
+| Exit Door: carving obstacle + SlidingDoor, *Start Open* off | Alarm Light: red point light at intensity 0 + AlarmLight |
+|---|---|
+| ![exit door](screenshots/27_exit_door.jpg) | ![alarm](screenshots/29_alarm_light.jpg) |
+
 The key doesn't know any of them exist. Adding a fourth reaction (a sound, say) is one more **+** in the Inspector, with no code change.
 
 ![UnityEvent listeners](screenshots/15_key_unityevent.jpg)
@@ -112,10 +137,7 @@ The key doesn't know any of them exist. Adding a fourth reaction (a sound, say) 
 
 ![Console: key picked up, Stalker heard the alarm](screenshots/17_console_key_event.jpg)
 
-> **Bug we hit.** The builder adds `KeyPickup` from code and then wires the listeners with `UnityEventTools.AddPersistentListener`. That crashed with a NullReferenceException, because the event field was still `null`.
-> Unity only creates it when the component is added in the Inspector. Fix: `public UnityEvent onPickedUp = new UnityEvent();`
->
-> **Another one.** While testing we switched the Stalker off, and picking up the key threw an error, because the event still called `HearAlarm()` on the inactive enemy. Fix: `if (!isActiveAndEnabled) return;` at the top of `HearAlarm()`.
+> **Bug we hit.** While testing we switched the Stalker off, and picking up the key threw an error, because the event still called `HearAlarm()` on the inactive enemy. Fix: `if (!isActiveAndEnabled) return;` at the top of `HearAlarm()`.
 
 ## S2 – Checkpoints (2 pts)
 
@@ -127,6 +149,10 @@ cc.enabled = false;
 transform.position = checkpoint;
 cc.enabled = true;
 ```
+
+Each checkpoint is a flat Cylinder (scale (1.8, 0.03, 1.8)). We **removed the Capsule Collider** and added a **Box Collider, Is Trigger**, size (1, 60, 1), because the cylinder is only 0.03 tall, so the trigger has to be stretched upwards. It also has a child point light `Glow`, which goes in the *Glow* slot.
+
+![Checkpoint](screenshots/30_checkpoint.jpg)
 
 ![Console: spotted, caught, back to the checkpoint](screenshots/10_console_spotted_caught.jpg)
 
@@ -148,10 +174,18 @@ The doors are **not** children of the NavMesh Surface object. If they were, the 
 * **Lighting for the mood.** The default sun is renamed *Moonlight*, turned blue and dimmed to 0.12. There's flat dark-blue ambient and exponential fog (0.035).
   Three warm room lamps cast shadows and the rest don't, because every shadowed point light costs 6 shadow maps.
   The Global Volume adds vignette, bloom (for the enemies' glowing eyes) and ACES tonemapping.
-* **The flashlight** (spot light on the player) is the main light source. It drains over 90 s, and it flickers when it is low, so you *see* the battery running out. **Batteries** are the scarce resource.
+  In *Window → Rendering → Lighting → Environment*: Skybox Material **None**, Environment Lighting Source **Color** (almost black blue), Fog on (Exponential, 0.035, black). The Main Camera's Environment → Background Type is *Solid Color*, black.
+  The Global Volume uses its own profile, `HorrorVolume` (*Create → Volume Profile*): Vignette 0.45, Bloom (threshold 0.9, intensity 1.2), Tonemapping ACES.
 
-> **Bug we hit.** The builder looked for "the sun" with `FindFirstObjectByType<Light>()`, but that sometimes returned the *flashlight*. It dimmed the flashlight and left the sun at full brightness, so the scene looked like daytime.
-> Fix: look up the light whose `type == LightType.Directional`.
+| Moonlight | A room lamp (shadows on) |
+|---|---|
+| ![moon](screenshots/32_moonlight.jpg) | ![lamp](screenshots/33_lamp_hall.jpg) |
+
+![Lighting environment](screenshots/34_lighting_environment.jpg)
+
+![Global volume](screenshots/35_global_volume.jpg)
+
+* **The flashlight** (spot light on the player) is the main light source. It drains over 90 s, and it flickers when it is low, so you *see* the battery running out. **Batteries** are the scarce resource.
 
 ## B1 – Three AI states (2 pts)
 
@@ -162,20 +196,42 @@ Here the Stalker lost us behind the crate. Its eyes turn yellow and it walks to 
 
 ## B2 – NavMesh area cost (1 pt)
 
-*Window → AI → Navigation → Areas*: **User 3 = Mud, cost 5**. The brown patch in the middle of the hall has a **NavMesh Modifier** (Override Area → Mud).
+*Window → AI → Navigation → Areas*: **User 3 = Mud, cost 5**. The brown patch in the middle of the hall is a flat Cube (scale (8, 0.02, 5)) under `Level` with a **NavMesh Modifier** (Override Area → Mud). Bake again after adding it.
 The Stalker's patrol route goes from one side of the hall to the other, straight across the mud. It walks **around** the patch (along z ≈ 2.5) instead of through it. You can see it in the Scene view with the agent selected.
 
-![Navigation areas](screenshots/04_navigation_areas_mud.jpg)
+| Navigation → Areas | Mud: NavMesh Modifier |
+|---|---|
+| ![Navigation areas](screenshots/04_navigation_areas_mud.jpg) | ![mud](screenshots/21_mud_modifier.jpg) |
 
 ---
 
-## Rebuilding from scratch
+## Building the ward
 
-1. **GameJam3 → 1. Build Enemy Assets**: Enemy.controller, Stalker and Runner assets, Enemy.prefab.
-2. **GameJam3 → 2. Build Level**: a fresh `Ward.unity`.
-3. Select **Level (NavMesh Surface)** → **Bake**. The enemies print the "SetDestination can only be called on an active agent..." error until you do.
+**Rooms.** An empty object `Level (NavMesh Surface)` holds everything the NavMesh is baked from: a 30 × 30 floor, walls (Cubes, 3 m high, 0.4 m thick), four crates for cover and the mud patch.
+The ward is three rooms from south to north: the start room, the hall (with the mud) and the key room. Walls at z = -6 and z = 6 separate them. The start room has one doorway into the hall, and the key room has two (west and east). The exit is a 2 m gap in the north wall, with a small floor piece behind it.
+After changing anything under `Level`, **Bake** again.
 
-If the Bake button seems to do nothing, check the *NavMesh Data* field of the surface. If it is empty, click Bake again.
+**Doors** are not under `Level` (see S3), but under a separate empty `Doors`. The side door at (10, 1.5, 6) has a NavMesh Obstacle (Box, **Carve**) and `SlidingDoor` with *Open Offset* (2.2, 0, 0) and our *Player* in its slot, so E works.
+**ExitZone** at (0, 1, 16.3) is a Box Collider trigger (2, 2, 1.5) with `ExitZone`.
+
+![Exit zone](screenshots/28_exit_zone.jpg)
+
+**Player.** It is the Jam 2 player: `Player` (tag *Player*, at (0, 0.05, -12)) with a CharacterController and `PlayerController`, the XBot child with the Animator, and an empty `CameraTarget` child at (0, 1.2, 0).
+New here: a child **Spot Light** `Flashlight` at (0, 1.3, 0.35), rotated 20° down, range 18, spot angle 60, intensity 25, soft shadows, and the `Flashlight` script on the Player with both slots filled.
+
+| Player | Flashlight |
+|---|---|
+| ![player](screenshots/22_player_root.jpg) | ![flashlight](screenshots/23_flashlight.jpg) |
+
+**Batteries** are tiny Cylinders with the collider swapped for a **Sphere Collider, Is Trigger**, radius 4 (in local units, which is 0.8 m in the world), plus `BatteryPickup`.
+
+![Battery](screenshots/31_battery.jpg)
+
+**Camera.** It works like Jam 2: the Main Camera has a CinemachineBrain, and `CM Follow Camera` follows CameraTarget. The offset is (0, 15, -6.5), high and steep, so the walls hide less and you can see who is coming.
+
+![Follow camera](screenshots/36_cm_follow_camera.jpg)
+
+If the Bake button seems to do nothing, check the *NavMesh Data* field of the surface. If it is empty, click Bake again. Without a baked NavMesh, the enemies print "SetDestination can only be called on an active agent...".
 
 ## Demo order (rubric order)
 
