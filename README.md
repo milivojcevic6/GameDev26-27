@@ -1,5 +1,5 @@
 # GameDev26-27
-
+ 
 Course material for the **3D Game Development** tutorials (2026/27).
 Each session has its own folder. Grab what you need, read the comments, and build.
 
