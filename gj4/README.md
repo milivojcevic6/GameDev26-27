@@ -9,7 +9,7 @@ Grading criteria and preparation material. Slovenska različica: [README.sl.md](
 | Slovenian | Monday, 7 December 2026, 9:00 to 12:00 | RLab2 | 11:20 (11:50) |
 | English | Wednesday, 9 December 2026, 8:30 to 11:30 | RLab1 | 10:50 (11:20) |
 
-> **e-classroom isn't working at the moment**, so the material is here as well. How to submit is at the [end of this page](#submission).
+> **e-classroom isn't working at the moment**, so the material is here as well. For submission, ask me in person (see [Submission](#submission)).
 
 ## Contents
 
@@ -276,13 +276,9 @@ In Shader Graph the **Master Stack** has a **Vertex** part with a **Position** i
 
 ## Submission
 
-The format is the same as last time:
+e-classroom is down, so this time **ask me in person** how to submit.
 
-1. **Project zip** named `Jam4_Surname_Name.zip`. Delete `Library`, `Temp`, `Obj`, `Logs`, `Build` and `.vs` first, and keep `Assets`, `Packages` and `ProjectSettings`. If the zip is larger than 100 MB, put it in your OneDrive subfolder instead and write that in `submission.txt`.
-2. **Demo video** (60 to 90 s, .mp4) and 3 to 5 screenshots in your own subfolder (`Surname_Name`) of the shared OneDrive folder.
-3. **Submission slip**: fill it in, click *Copy text*, paste the result into `submission.txt` and upload it together with the zip.
-
-The zip and `submission.txt` go to the **Game Jam 4 Submission** page on e-classroom. If e-classroom still isn't working when you finish, tell me in class and I'll tell you where to upload instead.
+Meanwhile you can already fill in the [submission slip](Jam_4_Submission_Slip.html): open it, click **Download raw file**, open the downloaded file in your browser, fill it in and click *Copy text*.
 
 ---
 
