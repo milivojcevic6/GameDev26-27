@@ -9,7 +9,7 @@ Kriteriji ocenjevanja in gradivo za pripravo. English version: [README.md](READM
 | Slovenska | ponedeljek, 7. december 2026, 9.00 do 12.00 | RLab2 | 11.20 (11.50) |
 | Angleška | sreda, 9. december 2026, 8.30 do 11.30 | RLab1 | 10.50 (11.20) |
 
-> **e-učilnica trenutno ne deluje**, zato je gradivo tudi tukaj. Kako oddate, je opisano [na koncu strani](#oddaja).
+> **e-učilnica trenutno ne deluje**, zato je gradivo tudi tukaj. Glede oddaje me vprašajte osebno (glej [Oddaja](#oddaja)).
 
 ## Vsebina
 
@@ -276,13 +276,9 @@ V Shader Graphu ima **Master Stack** poleg dela Fragment tudi del **Vertex** z v
 
 ## Oddaja
 
-Oddaja je enaka kot prejšnjič:
+e-učilnica ne deluje, zato me tokrat **vprašajte osebno**, kako oddati.
 
-1. **ZIP projekta** z imenom `Jam4_Priimek_Ime.zip`. Prej izbrišite `Library`, `Temp`, `Obj`, `Logs`, `Build` in `.vs`, obdržite `Assets`, `Packages` in `ProjectSettings`. Če je zip večji od 100 MB, ga naložite v svojo OneDrive podmapo in to zapišite v `submission.txt`.
-2. **Demo video** (60 do 90 s, .mp4) in 3 do 5 posnetkov zaslona v svoji podmapi (`Priimek_Ime`) skupne OneDrive mape.
-3. **Oddajni listek**: izpolnite ga, kliknite *Copy text*, rezultat prilepite v `submission.txt` in ga naložite skupaj z zipom.
-
-Zip in `submission.txt` oddate na strani **Game Jam 4 Oddaja** v e-učilnici. Če e-učilnica ob koncu jama še vedno ne bo delovala, mi to povejte na vajah in vam bom povedal, kam naložiti.
+Medtem lahko že izpolnite [oddajni listek](Jam_4_Submission_Slip.html): odprite ga, kliknite **Download raw file**, preneseno datoteko odprite v brskalniku, jo izpolnite in kliknite *Copy text*.
 
 ---
 
