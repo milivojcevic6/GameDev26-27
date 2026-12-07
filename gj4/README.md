@@ -32,7 +32,7 @@ The genre is mandatory: the game must read as a first-person shooter in the demo
 
 ## Scope & rules
 
-* **The FPS controller is not graded.** You can write your own (camera as a child of the player, mouse look through the Input System) or use Unity's free *Starter Assets - FirstPerson* package from the Asset Store. The points are for UI, shader, lighting and sound, not for movement.
+* **The FPS controller is not graded.** You can write your own (camera as a child of the player, mouse look through the Input System) or use Unity's free *Starter Assets - FirstPerson* package from the Asset Store. The points are for UI, shader, lighting and sound, not for movement. A simple mouse-look script for the new Input System is in this folder: [`FpsLook.cs`](FpsLook.cs). Put it on the player and drag the child camera into *Camera Transform*.
 * **Shooting can be simple.** One `Physics.Raycast` from the centre of the camera on click is enough. Targets can be static, or you can reuse your enemy from Jam 3.
 * **We use uGUI (Canvas).** Menus and the HUD are built with a Canvas, Buttons and TextMeshPro text, not with UI Toolkit.
 * **Stay inside what we've covered.** Time spent on uncovered tools (your own 3D models, multiplayer, a complicated weapon system) earns no points and eats your jam.
@@ -200,7 +200,7 @@ One more hidden panel that appears when the game ends: all targets hit, time run
 
 1. Right-click in the Project window → **Create → Audio Mixer**. Open it (**Window → Audio → Audio Mixer**).
 2. Under **Master**, add two groups: **Music** and **SFX**.
-3. On every AudioSource, set **Output** to the matching group.
+3. On every AudioSource, set **Output** to the matching group. (You can quickly download free sound effects without signing up from [Pixabay](https://pixabay.com/sound-effects/), [Mixkit](https://mixkit.co/free-sound-effects/) and [Kenney.nl](https://kenney.nl/assets), or make your own in the browser with [jsfxr](https://jsfxr.me/).)
 4. Select a group, right-click **Volume** in the Inspector → **Expose ... to script**. In the mixer window (**Exposed Parameters**, top right), rename it, for example to `MusicVolume`.
 5. Add a slider to a menu (**UI → Slider**) with **Min Value** 0.0001 and **Max Value** 1, and connect it to the script.
 
