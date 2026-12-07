@@ -200,7 +200,7 @@ Gumb "nazaj v glavni meni" naj pred `LoadScene` nastavi `Time.timeScale = 1f`, s
 
 1. Desni klik v oknu Project → **Create → Audio Mixer**. Odprite ga (**Window → Audio → Audio Mixer**).
 2. Pod **Master** dodajte dve skupini: **Music** in **SFX**.
-3. Na vsakem AudioSource nastavite **Output** na ustrezno skupino.
+3. Na vsakem AudioSource nastavite **Output** na ustrezno skupino (brezplačne zvočne posnetke brez prijave lahko hitro prenesete s platform Pixabay ([pixabay.com/sound-effects](https://pixabay.com/sound-effects)), [Mixkit](mixkit.co/free-sound-effects) in [Kenney.nl](kenney.nl/assets) ali jih ustvarite v brskalniku z orodjem [jsfxr](jsfxr.me)).
 4. Izberite skupino, v Inspectorju desni klik na **Volume** → **Expose ... to script**. V oknu mixerja (**Exposed Parameters**, desno zgoraj) ga preimenujte, na primer v `MusicVolume`.
 5. V meni dodajte drsnik (**UI → Slider**) z **Min Value** 0.0001 in **Max Value** 1 ter ga povežite s skripto.
 
