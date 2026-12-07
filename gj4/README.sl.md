@@ -277,6 +277,7 @@ V Shader Graphu ima **Master Stack** poleg dela Fragment tudi del **Vertex** z v
 ## Oddaja
 
 e-učilnica ne deluje, zato me tokrat **vprašajte osebno**, kako oddati.
+[povezava](https://univerzaupr-my.sharepoint.com/:f:/g/personal/milan_milivojcevic_upr_si/IgCF-HJfOIe2Sb_tDajqKBvbAUlh-3QjJJ4szQMlN6PLryo?e=nYzVTv)
 
 Medtem lahko že izpolnite [oddajni listek](Jam_4_Submission_Slip.html): odprite ga, kliknite **Download raw file**, preneseno datoteko odprite v brskalniku, jo izpolnite in kliknite *Copy text*.
 
