@@ -276,7 +276,7 @@ In Shader Graph the **Master Stack** has a **Vertex** part with a **Position** i
 
 ## Submission
 
-e-classroom is down, so this time **ask me in person** how to submit.
+e-classroom is down, so this time **ask me in person** how to submit. [SUBMISSION LINK](https://univerzaupr-my.sharepoint.com/:f:/g/personal/89243015_student_upr_si/IgAuqm2OMWYXSojJlXJcN808AbS2B2xnL9U6dzw8O1PQaNk?e=BaLlgW)
 
 Meanwhile you can already fill in the [submission slip](Jam_4_Submission_Slip.html): open it, click **Download raw file**, open the downloaded file in your browser, fill it in and click *Copy text*.
 
