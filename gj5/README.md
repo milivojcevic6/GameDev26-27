@@ -192,6 +192,8 @@ Open **Window → Sequencing → Timeline**. If it isn't in the menu, add the **
 
 e-classroom is down, so this time **ask me in person** how to submit.
 
+Meanwhile you can already fill in the [submission slip](Jam_5_Submission_Slip.html): open it, click **Download raw file**, open the downloaded file in your browser, fill it in and click *Copy text*.
+
 Keep the project small: delete `Library`, `Temp`, `Obj`, `Logs`, `Build` and `.vs` before zipping, and download Mixamo animations **without skin**.
 
 ---
