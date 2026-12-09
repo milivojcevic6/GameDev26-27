@@ -192,6 +192,8 @@ Odprite **Window → Sequencing → Timeline**. Če ga ni v meniju, iz Package M
 
 e-učilnica ne deluje, zato me tokrat **vprašajte osebno**, kako oddati.
 
+Medtem lahko že izpolnite [oddajni listek](Jam_5_Submission_Slip.html): odprite ga, kliknite **Download raw file**, preneseno datoteko odprite v brskalniku, jo izpolnite in kliknite *Copy text*.
+
 Naj bo projekt majhen: pred zipanjem izbrišite `Library`, `Temp`, `Obj`, `Logs`, `Build` in `.vs`, animacije iz Mixama pa prenesite **brez kože** (Without Skin).
 
 ---
