@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Jam 5 Submission Slip</title>
+<style>
+  :root {
+    --bg: #fcfcfb; --fg: #1f1e1c; --muted: #6d6b65; --faint: #8f8d86;
+    --rule: #e4e2db; --rule-strong: #c9c6bd; --accent: #1a5c7a;
+    --box: #f4f3ef; --box-rule: #d8d5cc; --code-bg: #f1efe9; --code-fg: #2a2823;
+    --ok: #1a5c7a; --ok-bg: #e0eff5;
+    --font: "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    --maxw: 820px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1917; --fg: #e6e4dd; --muted: #a4a197; --faint: #827f76;
+      --rule: #302e29; --rule-strong: #403d36; --accent: #7ab8d4;
+      --box: #232220; --box-rule: #3a3833; --code-bg: #141311; --code-fg: #e0ddd4;
+      --ok: #7ab8d4; --ok-bg: #102030; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1917; --fg: #e6e4dd; --muted: #a4a197; --faint: #827f76;
+    --rule: #302e29; --rule-strong: #403d36; --accent: #7ab8d4;
+    --box: #232220; --box-rule: #3a3833; --code-bg: #141311; --code-fg: #e0ddd4;
+    --ok: #7ab8d4; --ok-bg: #102030; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 1rem; line-height: 1.55; margin: 0; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-block: 1.8rem 4rem; }
+  .jam-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--accent); color: #fff; border-radius: 3px; padding: 0.15em 0.55em; margin-bottom: 0.5rem; }
+  h1 { font-size: clamp(1.5rem, 4.5vw, 1.95rem); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.25rem; }
+  .sub { color: var(--muted); margin: 0 0 1rem; font-size: 0.98rem; }
+  hr.r { border: none; border-top: 1px solid var(--rule-strong); margin: 0 0 1.3rem; }
+  .how { border: 1px solid var(--box-rule); background: var(--box); border-radius: 5px; padding: 0.8rem 1rem; font-size: 0.92rem; margin: 0 0 1.6rem; }
+  .how ol { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+  .how li { margin-bottom: 0.25rem; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: start; }
+  @media (max-width: 680px) { .cols { grid-template-columns: 1fr; } }
+  fieldset { border: none; margin: 0 0 1.3rem; padding: 0; min-width: 0; }
+  legend { font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); font-weight: 700; padding: 0; margin-bottom: 0.6rem; border-bottom: 1px solid var(--rule); width: 100%; padding-bottom: 0.3rem; }
+  label.f { display: block; font-size: 0.82rem; font-weight: 600; margin: 0.7rem 0 0.2rem; }
+  label.f .opt { color: var(--faint); font-weight: 400; }
+  input[type=text], textarea { width: 100%; font-family: var(--font); font-size: 0.92rem; color: var(--fg); background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 0.4rem 0.55rem; }
+  textarea { resize: vertical; min-height: 2.6rem; line-height: 1.45; }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+  .check { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.9rem; margin: 0.32rem 0; }
+  .check input { margin: 0; accent-color: var(--accent); flex: none; transform: translateY(1px); }
+  .check .pts { color: var(--faint); font-variant-numeric: tabular-nums; margin-left: auto; font-size: 0.82rem; white-space: nowrap; }
+  .check code { font-weight: 700; }
+  code { font-family: var(--font-mono); font-size: 0.85em; background: var(--code-bg); padding: 0.05em 0.3em; border-radius: 3px; }
+  .out-pane { position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); }
+  .out-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .out-head .h { font-size: 0.7rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--faint); font-weight: 700; }
+  .claimed { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .claimed b { color: var(--fg); }
+  pre.out { background: var(--code-bg); color: var(--code-fg); font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; padding: 0.9rem 1rem; border-radius: 5px; border: 1px solid var(--rule); overflow: auto; max-height: 60vh; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .actions { display: flex; gap: 0.6rem; margin-top: 0.7rem; flex-wrap: wrap; }
+  button { font-family: var(--font); font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 4px; padding: 0.5rem 0.95rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+  button.ghost { background: transparent; color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .copied { font-size: 0.82rem; color: var(--ok); background: var(--ok-bg); padding: 0.1rem 0.5rem; border-radius: 3px; align-self: center; }
+  [hidden] { display: none !important; }
+  .warn { color: #a85; font-size: 0.8rem; margin-top: 0.4rem; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono&display=swap">
+
+<div class="wrap">
+  <div class="jam-badge">Jam 5 · Narrative Exploration</div>
+  <h1>Game Jam 5: Submission Slip</h1>
+  <p class="sub">Blender → Mixamo → Unity · Fill this in, click <strong>Copy text</strong>, paste the result into a file called <code>submission.txt</code> and submit it together with your project zip.</p>
+  <hr class="r">
+
+  <div class="how">
+    <strong>What goes where</strong>
+    <ol>
+      <li><strong>Project zip</strong> (no Library, Temp, Obj, Logs, Build, .vs; Mixamo animations downloaded <em>without skin</em>) → submit it the way I tell you in class.</li>
+      <li><strong>Demo video + screenshots</strong> → your named folder in the shared OneDrive.</li>
+      <li><strong>This slip</strong> → <code>submission.txt</code>, submitted together with the zip.</li>
+    </ol>
+  </div>
+
+  <div class="cols">
+    <form id="form" autocomplete="on">
+      <fieldset>
+        <legend>You &amp; the game</legend>
+        <label class="f" for="name">Full name</label>
+        <input type="text" id="name" placeholder="Ime Priimek">
+        <label class="f" for="sid">Student ID <span class="opt">(optional)</span></label>
+        <input type="text" id="sid">
+        <label class="f" for="unity">Unity version</label>
+        <input type="text" id="unity" placeholder="e.g. 6000.3.x LTS">
+        <label class="f" for="blender">Blender version</label>
+        <input type="text" id="blender" placeholder="e.g. 5.2.2 LTS">
+        <label class="f" for="title">Game title</label>
+        <input type="text" id="title">
+        <label class="f" for="genre">How it's a narrative exploration <span class="opt">(one line)</span></label>
+        <input type="text" id="genre" placeholder="Walk through the lighthouse, discover journal entries, uncover the story">
+      </fieldset>
+
+      <fieldset>
+        <legend>So the grader can play it</legend>
+        <label class="f" for="controls">Controls</label>
+        <textarea id="controls" placeholder="WASD move · Mouse look · E interact · ..."></textarea>
+        <label class="f" for="toggle">Blender source file location &amp; FBX path in project <span class="opt">(M1, M2)</span></label>
+        <input type="text" id="toggle" placeholder="e.g. Art/Character/Hero.blend → Assets/Models/Hero.fbx">
+      </fieldset>
+
+      <fieldset>
+        <legend>What you implemented (self-report)</legend>
+        <div id="rubric"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>OneDrive &amp; the rest</legend>
+        <label class="f" for="folder">Your OneDrive folder name</label>
+        <input type="text" id="folder" placeholder="exactly as you named it">
+        <div class="check" style="margin-top:0.5rem"><input type="checkbox" id="odok"><label for="odok">I uploaded my demo video (60 to 90 s) and screenshots to that folder</label></div>
+        <label class="f" for="assets">Free assets used / credits <span class="opt">(optional)</span></label>
+        <textarea id="assets" placeholder="Asset Store pack names, Mixamo animations used, author, link"></textarea>
+        <label class="f" for="issues">Known issues <span class="opt">(optional)</span></label>
+        <textarea id="issues"></textarea>
+        <div class="check" style="margin-top:0.6rem"><input type="checkbox" id="own"><label for="own">The rubric items are my own work.</label></div>
+      </fieldset>
+    </form>
+
+    <div class="out-pane">
+      <div class="out-head">
+        <span class="h">Your submission text</span>
+        <span class="claimed">Self-claimed: <b id="claimTot">0</b> / 25 pts</span>
+      </div>
+      <pre class="out" id="out" aria-live="polite"></pre>
+      <div class="actions">
+        <button type="button" id="copy">Copy text</button>
+        <button type="button" class="ghost" id="select">Select all</button>
+        <span class="copied" id="copied" hidden>Copied</span>
+      </div>
+      <p class="warn" id="incomplete" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  var JAM_HEADER = "GAME JAM 5: SUBMISSION (Narrative Exploration)";
+  var GENRE_LABEL = "Exploration in one line";
+  var TOGGLE_LABEL = "Blender file / FBX path (M1, M2)";
+
+  var RUBRIC = [
+    {tier:"MUST", items:[
+      ["M1","Own humanoid model made in Blender",5],
+      ["M2","Correct FBX scale / orientation on import",3],
+      ["M3","Mixamo rig with 2+ animations in Unity",7],
+    ]},
+    {tier:"SHOULD", items:[
+      ["S1","Playable character (player-controlled)",3],
+      ["S2","2+ own props modelled in Blender",2],
+      ["S3","Materials applied to model",2],
+    ]},
+    {tier:"BONUS", items:[
+      ["B1","Manual rig + weight painting",1],
+      ["B2","Hand-keyed animation",1],
+      ["B3","Timeline cutscene",1],
+    ]},
+  ];
+
+  var host = document.getElementById("rubric");
+  RUBRIC.forEach(function(group){
+    var lab = document.createElement("div");
+    lab.style.cssText = "font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0.7rem 0 0.3rem;";
+    lab.textContent = group.tier;
+    host.appendChild(lab);
+    group.items.forEach(function(it){
+      var id = "rb_" + it[0];
+      var row = document.createElement("div");
+      row.className = "check";
+      row.innerHTML = '<input type="checkbox" id="'+id+'" data-code="'+it[0]+'" data-pts="'+it[2]+'" data-label="'+it[1].replace(/"/g,'&quot;')+'" data-tier="'+group.tier+'">'
+        + '<label for="'+id+'"><code>'+it[0]+'</code> '+it[1]+'</label>'
+        + '<span class="pts">'+it[2]+' pt'+(it[2]>1?'s':'')+'</span>';
+      host.appendChild(row);
+    });
+  });
+
+  var out = document.getElementById("out");
+  var claimTot = document.getElementById("claimTot");
+  var incomplete = document.getElementById("incomplete");
+
+  function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+  function line(k,v){ return k + ": " + (v || "-"); }
+
+  function build(){
+    var checks = Array.prototype.slice.call(document.querySelectorAll('#rubric input[type=checkbox]'));
+    var byTier = {MUST:[],SHOULD:[],BONUS:[]};
+    var total = 0;
+    checks.forEach(function(c){
+      if(c.checked){ byTier[c.dataset.tier].push(c.dataset.code); total += parseInt(c.dataset.pts,10); }
+    });
+    claimTot.textContent = total;
+
+    var L = [];
+    L.push(JAM_HEADER);
+    L.push("=".repeat(JAM_HEADER.length));
+    L.push(line("Name", val("name")));
+    if(val("sid")) L.push(line("Student ID", val("sid")));
+    L.push(line("Unity version", val("unity")));
+    L.push(line("Blender version", val("blender")));
+    L.push(line("Game title", val("title")));
+    L.push(line(GENRE_LABEL, val("genre")));
+    L.push("");
+    L.push("HOW TO PLAY");
+    L.push(line("Controls", val("controls")));
+    L.push(line(TOGGLE_LABEL, val("toggle")));
+    L.push("");
+    L.push("SELF-CLAIMED RUBRIC (not the grade, the grader verifies)");
+    L.push("Must:  " + (byTier.MUST.join(", ")   || "none"));
+    L.push("Should: " + (byTier.SHOULD.join(", ") || "none"));
+    L.push("Bonus: " + (byTier.BONUS.join(", ")  || "none"));
+    L.push("Claimed total: " + total + " / 25");
+    L.push("");
+    L.push("ONEDRIVE (video + screenshots)");
+    L.push(line("Folder name", val("folder")));
+    L.push("Video + screenshots uploaded: " + (document.getElementById("odok").checked ? "yes" : "NOT YET"));
+    if(val("assets")){ L.push(""); L.push("ASSETS / CREDITS"); L.push(val("assets")); }
+    if(val("issues")){ L.push(""); L.push("KNOWN ISSUES"); L.push(val("issues")); }
+    L.push("");
+    L.push("Own work: " + (document.getElementById("own").checked ? "confirmed" : "NOT confirmed"));
+    out.textContent = L.join("\n");
+
+    var missing = [];
+    if(!val("name")) missing.push("name");
+    if(!val("title")) missing.push("game title");
+    if(!val("controls")) missing.push("controls");
+    if(!document.getElementById("own").checked) missing.push("own-work confirmation");
+    if(missing.length){ incomplete.hidden = false; incomplete.textContent = "Still blank: " + missing.join(", ") + "."; }
+    else { incomplete.hidden = true; }
+  }
+
+  document.getElementById("form").addEventListener("input", build);
+  document.getElementById("form").addEventListener("change", build);
+
+  document.getElementById("select").addEventListener("click", function(){
+    var r = document.createRange(); r.selectNodeContents(out);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  });
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var txt = out.textContent;
+    var done = function(){
+      var c = document.getElementById("copied"); c.hidden = false;
+      setTimeout(function(){ c.hidden = true; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ document.getElementById("select").click(); });
+    } else {
+      document.getElementById("select").click();
+    }
+  });
+
+  build();
+</script>
+</body></html>
