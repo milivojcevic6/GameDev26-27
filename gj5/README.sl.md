@@ -190,7 +190,7 @@ Odprite **Window → Sequencing → Timeline**. Če ga ni v meniju, iz Package M
 
 ## Oddaja
 
-e-učilnica ne deluje, zato me tokrat **vprašajte osebno**, kako oddati.
+e-učilnica ne deluje, zato me tokrat **vprašajte osebno**, kako oddati. [ODDAJA do 11:40](https://univerzaupr-my.sharepoint.com/:f:/g/personal/89243015_student_upr_si/IgD0GGSE2SVxQ44gqzMW6XgcARUD7JVvNuHwBIY3zuyAyaQ?e=FH59A0)
 
 Medtem lahko že izpolnite [oddajni listek](Jam_5_Submission_Slip.html): odprite ga, kliknite **Download raw file**, preneseno datoteko odprite v brskalniku, jo izpolnite in kliknite *Copy text*.
 
