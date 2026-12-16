@@ -193,6 +193,7 @@ Open **Window → Sequencing → Timeline**. If it isn't in the menu, add the **
 ## Submission
 
 e-classroom is down, so this time **ask me in person** how to submit.
+[Submission link](https://univerzaupr-my.sharepoint.com/:f:/g/personal/89243015_student_upr_si/IgCGd5_s-ciqRZKSF7-YdW1eAbsKw17jj3KbUlpyKSw191E?e=HwG5T5)
 
 Meanwhile you can already fill in the [submission slip](Jam_5_Submission_Slip.html): open it, click **Download raw file**, open the downloaded file in your browser, fill it in and click *Copy text*.
 
