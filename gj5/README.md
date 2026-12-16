@@ -1,5 +1,7 @@
 # Game Jam 5: Blender → Mixamo → Unity
 
+STARTING AT 8:50
+
 Grading criteria and preparation material. Slovenska različica: [README.sl.md](README.sl.md)
 
 > **Genre theme:** Narrative Exploration (mandatory) · **Core tech:** modelling in Blender, FBX export, Mixamo rigging and animations, Humanoid import in Unity · **Duration:** 180 min (about 40 min intro, Blender is new) · **Points:** 25
