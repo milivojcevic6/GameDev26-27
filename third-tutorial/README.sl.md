@@ -35,3 +35,7 @@ Kje iskati (v vsakem od teh je skrita vsaj ena težava):
 Na koncu svoje najboljše številke pred/po objavite v temi za Vaje 3 v [Discussions](https://github.com/milivojcevic6/GameDev26-27/discussions), nato isto naredite na svojem končnem projektu ali najboljši igri z jama.
 
 Scena in vse v `Assets/OptimizationDemo/Generated` se ustvari na vašem računalniku in se ne shranjuje v repozitorij.
+
+## Rešitev z razlago
+
+Ko ste enkrat poskusili sami, vas [solution/walkthrough.sl.md](solution/walkthrough.sl.md) popelje skozi vseh osem težav: kaj je vsaka, kako jo najdete, kaj spremenite in kakšne so izmerjene številke pred popravkom in po njem. English version: [solution/walkthrough.md](solution/walkthrough.md).

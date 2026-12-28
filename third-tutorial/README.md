@@ -35,3 +35,7 @@ Where to look (each of these hides at least one problem):
 At the end, post your best before/after numbers in the Tutorial 3 thread in [Discussions](https://github.com/milivojcevic6/GameDev26-27/discussions), then do the same on your own final project or best jam game.
 
 The scene and everything in `Assets/OptimizationDemo/Generated` are created on your computer and are not committed to the repo.
+
+## Worked solution
+
+Once you have had a go yourself, [solution/walkthrough.md](solution/walkthrough.md) goes through all eight problems: what each one is, how to find it, what to change, and the measured numbers before and after. Slovenska različica: [solution/walkthrough.sl.md](solution/walkthrough.sl.md).
